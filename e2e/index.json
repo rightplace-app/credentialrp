@@ -1,0 +1,11 @@
+{
+  "tests": [
+    {
+      "id": "store-basic",
+      "name": "Credential store basics",
+      "description": "Open a credential store, assert the toolbar renders, open the Add-entry modal, assert its Name and Secret fields. Run against a standard (non-vault) store.",
+      "path": "e2e/store-basic.rp",
+      "scope": "applet"
+    }
+  ]
+}

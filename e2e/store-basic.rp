@@ -1,0 +1,8 @@
+e2e.openResourceOfType "credential"
+e2e.expectVisible ".comp-credential-store__toolbar"
+e2e.click ".comp-credential-store__add-entry"
+e2e.expectVisible ".comp-credential-store-editor"
+e2e.expectText ".comp-credential-store-editor" "Name"
+e2e.expectText ".comp-credential-store-editor" "Secret"
+e2e.press ".comp-credential-store-editor" "Escape"
+e2e.expectGone ".comp-credential-store-editor"

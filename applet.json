@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 2,
+  "runtime": "portable",
+  "id": "@rightplace/credential",
+  "version": "0.4.1",
+  "package": {
+    "sdkVersion": "^0.1.0",
+    "minHostVersion": "1.0.0-rc.20",
+    "publisher": {
+      "name": "RightPlace"
+    },
+    "requiresPlatformApi": {
+      "methods": 1
+    }
+  },
+  "name": "Credentials",
+  "author": "RightPlace Team",
+  "icon": "Key",
+  "color": "#64748b",
+  "category": "Operations",
+  "description": "Per-project encrypted credential stores (name / secret / description entries) saved in the project folder.",
+  "agent_instruction": "Per-project credential stores: listEntries returns metadata only (names, usernames, descriptions); getSecret releases one secret to automation flows and is off by default — never over MCP. Access Vault protection is not available in this version: setVaultWrap and opening a vault-protected store fail with 'vault_disabled'.",
+  "maturity": "stable",
+  "published": true,
+  "defaultTabType": "credential",
+  "resourceTypes": [
+    "credential"
+  ],
+  "scopes": [
+    "credentials:read",
+    "credentials:store",
+    "credentials:write",
+    "events:emit",
+    "system:sidecar",
+    "search:index",
+    "credential:read",
+    "credential:write"
+  ],
+  "search": {
+    "categories": {
+      "entry": {
+        "key": "credential_entry",
+        "label": "Credentials"
+      }
+    }
+  },
+  "categories": [
+    {
+      "id": "store",
+      "label": "Project store"
+    }
+  ],
+  "methods": [
+    {
+      "name": "@rightplace/credential.storeStatus",
+      "category": "store",
+      "permission": "credentials:read",
+      "defaultEnabled": true,
+      "description": "Cheap status probe for a credential store: initialized, mode (standard/vault), open, vault state, entry count, title, description. Never touches secrets.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resourceId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {
+        "type": "object",
+        "properties": {
+          "initialized": {
+            "type": "boolean"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "vault"
+            ]
+          },
+          "open": {
+            "type": "boolean"
+          },
+          "vaultState": {
+            "type": "string",
+            "enum": [
+              "unlocked",
+              "locked",
+              "not_setup"
+            ]
+          },
+          "entryCount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "initialized",
+          "mode",
+          "open",
+          "vaultState",
+          "name",
+          "description"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [
+        "kind:getter",
+        "safety:read-only",
+        "store"
+      ]
+    },
+    {
+      "name": "@rightplace/credential.openStore",
+      "category": "store",
+      "permission": "credentials:read",
+      "defaultEnabled": true,
+      "description": "Open (initializing on first use) a credential store. Vault-protected stores require the Access Vault unlocked — otherwise fails with 'vault_locked'.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resourceId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {
+        "type": "object",
+        "properties": {
+          "initialized": {
+            "type": "boolean"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "vault"
+            ]
+          },
+          "open": {
+            "type": "boolean"
+          },
+          "vaultState": {
+            "type": "string",
+            "enum": [
+              "unlocked",
+              "locked",
+              "not_setup"
+            ]
+          },
+          "entryCount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "initialized",
+          "mode",
+          "open",
+          "vaultState",
+          "name",
+          "description"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [
+        "kind:getter",
+        "safety:read-only",
+        "secret",
+        "store"
+      ]
+    },
+    {
+      "name": "@rightplace/credential.lockStore",
+      "category": "store",
+      "permission": "credentials:write",
+      "defaultEnabled": true,
+      "description": "Close a credential store's connection (drops it from the in-memory cache).",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resourceId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:setter",
+        "safety:write",
+        "store"
+      ]
+    },
+    {
+      "name": "@rightplace/credential.listEntries",
+      "category": "store",
+      "permission": "credentials:read",
+      "defaultEnabled": true,
+      "description": "List entry METADATA (name, username, description, timestamps) of a credential store — never secrets. On a locked vault-protected store returns { ok:false, error:'vault_locked' } instead of throwing.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resourceId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "error": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": "number"
+                },
+                "updatedAt": {
+                  "type": "number"
+                },
+                "lastUsedAt": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "createdAt",
+                "updatedAt"
+              ],
+              "additionalProperties": false
+            },
+            "default": []
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [
+        "kind:getter",
+        "safety:read-only",
+        "secret",
+        "store"
+      ]
+    },
+    {
+      "name": "@rightplace/credential.putEntry",
+      "category": "store",
+      "permission": "credentials:write",
+      "defaultEnabled": true,
+      "description": "Create or update a credential entry. Create requires `entry.secret`; on update, omitting `secret` keeps the stored one. Returns { id, created }.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "entry": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "username": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "secret": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "resourceId",
+          "entry"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "created": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "created"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [
+        "kind:setter",
+        "safety:write",
+        "secret",
+        "store"
+      ]
+    },
+    {
+      "name": "@rightplace/credential.getSecret",
+      "category": "store",
+      "permission": "credentials:read",
+      "defaultEnabled": false,
+      "description": "Release ONE entry's plaintext secret to an automation flow. Off by default; never expose over MCP. Bumps the entry's last-used timestamp.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "entryId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resourceId",
+          "entryId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {
+        "type": "object",
+        "properties": {
+          "secret": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "secret"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [
+        "kind:getter",
+        "safety:read-only",
+        "secret",
+        "store"
+      ]
+    },
+    {
+      "name": "@rightplace/credential.deleteEntry",
+      "category": "store",
+      "permission": "credentials:write",
+      "defaultEnabled": false,
+      "description": "Delete a credential entry from a store. Destructive.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "entryId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resourceId",
+          "entryId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:setter",
+        "safety:destructive",
+        "secret",
+        "store"
+      ]
+    },
+    {
+      "name": "@rightplace/credential.setVaultWrap",
+      "category": "store",
+      "permission": "credentials:write",
+      "defaultEnabled": false,
+      "description": "Toggle Access-Vault protection on a store. Enabling stores an autogenerated wrap key in the vault; disabling requires one vault unlock. If the vault master password is lost while enabled, the store is unrecoverable.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "resourceId",
+          "enabled"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {
+        "type": "object",
+        "properties": {
+          "initialized": {
+            "type": "boolean"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "vault"
+            ]
+          },
+          "open": {
+            "type": "boolean"
+          },
+          "vaultState": {
+            "type": "string",
+            "enum": [
+              "unlocked",
+              "locked",
+              "not_setup"
+            ]
+          },
+          "entryCount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "initialized",
+          "mode",
+          "open",
+          "vaultState",
+          "name",
+          "description"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [
+        "kind:setter",
+        "safety:write",
+        "store"
+      ]
+    },
+    {
+      "name": "@rightplace/credential.getResourceContext",
+      "category": "store",
+      "permission": "credentials:read",
+      "defaultEnabled": true,
+      "description": "Custom `rprp context resource` body for a credential store — title, description, protection mode, and entry metadata (name, username, description). NEVER includes plaintext secrets.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resourceId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {
+        "type": "object",
+        "properties": {
+          "markdown": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "markdown"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [
+        "kind:getter",
+        "safety:read-only",
+        "store"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "manage-project-credential-store",
+      "title": "Manage a project credential store",
+      "description": "Inspect and edit a per-project encrypted credential store via metadata-only calls; secrets stay gated.",
+      "path": "skills/manage-project-credential-store.md",
+      "requires": [
+        {
+          "method": "@rightplace/credential.storeStatus",
+          "critical": true
+        },
+        {
+          "method": "@rightplace/credential.listEntries",
+          "critical": true
+        },
+        {
+          "method": "@rightplace/credential.putEntry",
+          "critical": false
+        }
+      ]
+    }
+  ],
+  "events": {
+    "publishes": [],
+    "subscribes": [
+      "resource-updated"
+    ]
+  },
+  "outboundUrl": [],
+  "folderTemplate": "rightplace/credentials/{slug}",
+  "addForm": {
+    "fields": [
+      {
+        "id": "name-env",
+        "type": "rp-name-env",
+        "key": "_meta",
+        "label": ""
+      },
+      {
+        "id": "description",
+        "type": "textarea",
+        "key": "description",
+        "label": "Description",
+        "placeholder": "What lives in this store (e.g. Client A hosting logins)"
+      },
+      {
+        "id": "vault-wrap",
+        "type": "checkbox",
+        "key": "vaultWrapRequested",
+        "label": "Protect with Access Vault",
+        "help": "Opening this store will additionally require your Access Vault to be unlocked. If you lose your vault master password, the store becomes permanently unreadable."
+      }
+    ]
+  },
+  "frontend": {
+    "entry": "dist/index.js",
+    "mount": "mount"
+  },
+  "tools": [
+    "@rightplace/credential.deleteEntry",
+    "@rightplace/credential.getSecret",
+    "@rightplace/credential.listEntries",
+    "@rightplace/credential.lockStore",
+    "@rightplace/credential.openStore",
+    "@rightplace/credential.putEntry",
+    "@rightplace/credential.setVaultWrap",
+    "@rightplace/credential.storeStatus"
+  ],
+  "toolVersion": "2026-05-06-083846",
+  "portable": {
+    "profile": "portable-wasm-v1",
+    "methodsEntry": "dist/methods.wasm",
+    "commands": [
+      "credential_store_delete",
+      "credential_store_get_secret",
+      "credential_store_list",
+      "credential_store_lock",
+      "credential_store_open",
+      "credential_store_put",
+      "credential_store_set_wrap",
+      "credential_store_status"
+    ]
+  }
+}

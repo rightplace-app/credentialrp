@@ -1,0 +1,5660 @@
+[
+ {
+  "name": "status",
+  "verb": "storeStatus",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "status extras stripped",
+  "verb": "storeStatus",
+  "params": {
+   "resourceId": "R1",
+   "junk": 1
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "name": "Acme",
+     "description": "Shared logins",
+     "extra": "x"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "status entryCount missing",
+  "verb": "storeStatus",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": false,
+     "mode": "standard",
+     "open": false,
+     "vaultState": "not_setup",
+     "name": "n",
+     "description": "d"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "initialized": false,
+   "mode": "standard",
+   "open": false,
+   "vaultState": "not_setup",
+   "name": "n",
+   "description": "d"
+  },
+  "error": null
+ },
+ {
+  "name": "status entryCount float",
+  "verb": "storeStatus",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 3.5,
+     "name": "Acme",
+     "description": "Shared logins"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "Validation failed for returns",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "status entryCount integral float",
+  "verb": "storeStatus",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 3,
+     "name": "Acme",
+     "description": "Shared logins"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 3,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "status bad mode",
+  "verb": "storeStatus",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "other",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "Validation failed for returns",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "status missing name",
+  "verb": "storeStatus",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "description": "Shared logins"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "Validation failed for returns",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "status null name",
+  "verb": "storeStatus",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": null,
+     "description": "Shared logins"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "Validation failed for returns",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "status null reply",
+  "verb": "storeStatus",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    null
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "Validation failed for returns",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "status error",
+  "verb": "storeStatus",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "$throw": "store missing"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "store missing",
+   "code": null
+  }
+ },
+ {
+  "name": "status bad params",
+  "verb": "storeStatus",
+  "params": {},
+  "replies": {
+   "core.invoke": []
+  },
+  "calls": [],
+  "result": null,
+  "error": {
+   "message": "Validation failed for params",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "status bad params type",
+  "verb": "storeStatus",
+  "params": {
+   "resourceId": 1
+  },
+  "replies": {
+   "core.invoke": []
+  },
+  "calls": [],
+  "result": null,
+  "error": {
+   "message": "Validation failed for params",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "status params array",
+  "verb": "storeStatus",
+  "params": [],
+  "replies": {
+   "core.invoke": []
+  },
+  "calls": [],
+  "result": null,
+  "error": {
+   "message": "Validation failed for params",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "open standard",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    [
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": "user1",
+      "description": "desc 1",
+      "createdAt": 1001,
+      "updatedAt": 2001,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e2",
+      "name": "Entry 2",
+      "username": null,
+      "description": null,
+      "createdAt": 1002,
+      "updatedAt": 2002,
+      "lastUsedAt": 5
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [
+      {
+       "id": "e1",
+       "type": "entry",
+       "title": "Entry 1",
+       "subtitle": "user1",
+       "body": "desc 1",
+       "keywords": [
+        "user1",
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound",
+       "updatedAt": 2001
+      },
+      {
+       "id": "e2",
+       "type": "entry",
+       "title": "Entry 2",
+       "keywords": [
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound",
+       "updatedAt": 2002
+      }
+     ],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "open standard no entries",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    []
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "open null list",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    null
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "open vault clears",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "vault",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": null,
+     "name": "Vaulted",
+     "description": ""
+    },
+    {
+     "initialized": true,
+     "mode": "vault",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": null,
+     "name": "Vaulted",
+     "description": ""
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "vault",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": null,
+   "name": "Vaulted",
+   "description": ""
+  },
+  "error": null
+ },
+ {
+  "name": "open entries odd",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    [
+     {
+      "id": "a",
+      "name": "",
+      "username": "  padded  ",
+      "description": "",
+      "updatedAt": "late"
+     },
+     {
+      "id": "b",
+      "name": "B",
+      "username": "",
+      "description": "x"
+     },
+     {
+      "id": "c",
+      "name": "C",
+      "username": null
+     },
+     {
+      "name": "no id",
+      "updatedAt": 0
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [
+      {
+       "id": "a",
+       "type": "entry",
+       "title": "(unnamed credential)",
+       "subtitle": "  padded  ",
+       "keywords": [
+        "padded",
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound"
+      },
+      {
+       "id": "b",
+       "type": "entry",
+       "title": "B",
+       "body": "x",
+       "keywords": [
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound"
+      },
+      {
+       "id": "c",
+       "type": "entry",
+       "title": "C",
+       "keywords": [
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound"
+      },
+      {
+       "type": "entry",
+       "title": "no id",
+       "keywords": [
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound",
+       "updatedAt": 0
+      }
+     ],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "open status error",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "$throw": "status broke"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "log",
+    "params": {
+     "level": "error",
+     "message": "credential: search push failed",
+     "data": {
+      "err": "Error: status broke"
+     },
+     "resourceId": "R1"
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "open list error",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "$throw": "list broke"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "log",
+    "params": {
+     "level": "error",
+     "message": "credential: search push failed",
+     "data": {
+      "err": "Error: list broke"
+     },
+     "resourceId": "R1"
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "open search error",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    [
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": "user1",
+      "description": "desc 1",
+      "createdAt": 1001,
+      "updatedAt": 2001,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e2",
+      "name": "Entry 2",
+      "username": null,
+      "description": null,
+      "createdAt": 1002,
+      "updatedAt": 2002,
+      "lastUsedAt": 5
+     }
+    ]
+   ],
+   "search.index": [
+    {
+     "$throw": "index broke"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [
+      {
+       "id": "e1",
+       "type": "entry",
+       "title": "Entry 1",
+       "subtitle": "user1",
+       "body": "desc 1",
+       "keywords": [
+        "user1",
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound",
+       "updatedAt": 2001
+      },
+      {
+       "id": "e2",
+       "type": "entry",
+       "title": "Entry 2",
+       "keywords": [
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound",
+       "updatedAt": 2002
+      }
+     ],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   },
+   {
+    "name": "log",
+    "params": {
+     "level": "error",
+     "message": "credential: search push failed",
+     "data": {
+      "err": "Error: index broke"
+     },
+     "resourceId": "R1"
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "open open-error",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "$throw": "vault_locked"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "vault_locked",
+   "code": null
+  }
+ },
+ {
+  "name": "open status null",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    null
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "log",
+    "params": {
+     "level": "error",
+     "message": "credential: search push failed",
+     "data": {
+      "err": "TypeError: Cannot read properties of null (reading 'mode')"
+     },
+     "resourceId": "R1"
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "open list object",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "a": 1
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "log",
+    "params": {
+     "level": "error",
+     "message": "credential: search push failed",
+     "data": {
+      "err": "TypeError: (entries ?? []).map is not a function"
+     },
+     "resourceId": "R1"
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "open list null entry",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    [
+     null
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "log",
+    "params": {
+     "level": "error",
+     "message": "credential: search push failed",
+     "data": {
+      "err": "TypeError: Cannot read properties of null (reading 'username')"
+     },
+     "resourceId": "R1"
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "open store name not string",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "mode": "standard",
+     "name": 5
+    },
+    [
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": "user1",
+      "description": "desc 1",
+      "createdAt": 1001,
+      "updatedAt": 2001,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e2",
+      "name": "Entry 2",
+      "username": null,
+      "description": null,
+      "createdAt": 1002,
+      "updatedAt": 2002,
+      "lastUsedAt": 5
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "log",
+    "params": {
+     "level": "error",
+     "message": "credential: search push failed",
+     "data": {
+      "err": "TypeError: k.trim is not a function"
+     },
+     "resourceId": "R1"
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "open store name missing no entries",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "mode": "standard"
+    },
+    []
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "open store name blank",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "mode": "standard",
+     "name": "   "
+    },
+    [
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": "user1",
+      "description": "desc 1",
+      "createdAt": 1001,
+      "updatedAt": 2001,
+      "lastUsedAt": null
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [
+      {
+       "id": "e1",
+       "type": "entry",
+       "title": "Entry 1",
+       "subtitle": "user1",
+       "body": "desc 1",
+       "keywords": [
+        "user1"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound",
+       "updatedAt": 2001
+      }
+     ],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "open bad result after push",
+  "verb": "openStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": "yes",
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    [
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": "user1",
+      "description": "desc 1",
+      "createdAt": 1001,
+      "updatedAt": 2001,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e2",
+      "name": "Entry 2",
+      "username": null,
+      "description": null,
+      "createdAt": 1002,
+      "updatedAt": 2002,
+      "lastUsedAt": 5
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [
+      {
+       "id": "e1",
+       "type": "entry",
+       "title": "Entry 1",
+       "subtitle": "user1",
+       "body": "desc 1",
+       "keywords": [
+        "user1",
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound",
+       "updatedAt": 2001
+      },
+      {
+       "id": "e2",
+       "type": "entry",
+       "title": "Entry 2",
+       "keywords": [
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound",
+       "updatedAt": 2002
+      }
+     ],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "Validation failed for returns",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "open empty resourceId",
+  "verb": "openStore",
+  "params": {
+   "resourceId": ""
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_open",
+     "args": {
+      "resourceId": ""
+     }
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "open bad params",
+  "verb": "openStore",
+  "params": {},
+  "replies": {
+   "core.invoke": []
+  },
+  "calls": [],
+  "result": null,
+  "error": {
+   "message": "Validation failed for params",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "lock",
+  "verb": "lockStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    null
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_lock",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "lock value",
+  "verb": "lockStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "closed": true
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_lock",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "closed": true
+  },
+  "error": null
+ },
+ {
+  "name": "lock error",
+  "verb": "lockStore",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "$throw": "nope"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_lock",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "nope",
+   "code": null
+  }
+ },
+ {
+  "name": "list ok",
+  "verb": "listEntries",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    [
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": "user1",
+      "description": "desc 1",
+      "createdAt": 1001,
+      "updatedAt": 2001,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e2",
+      "name": "Entry 2",
+      "username": null,
+      "description": null,
+      "createdAt": 1002,
+      "updatedAt": 2002,
+      "lastUsedAt": 5
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "ok": true,
+   "items": [
+    {
+     "id": "e1",
+     "name": "Entry 1",
+     "username": "user1",
+     "description": "desc 1",
+     "createdAt": 1001,
+     "updatedAt": 2001,
+     "lastUsedAt": null
+    },
+    {
+     "id": "e2",
+     "name": "Entry 2",
+     "username": null,
+     "description": null,
+     "createdAt": 1002,
+     "updatedAt": 2002,
+     "lastUsedAt": 5
+    }
+   ]
+  },
+  "error": null
+ },
+ {
+  "name": "list empty",
+  "verb": "listEntries",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    []
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "ok": true,
+   "items": []
+  },
+  "error": null
+ },
+ {
+  "name": "list strips",
+  "verb": "listEntries",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    [
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": "user1",
+      "description": "desc 1",
+      "createdAt": 1001,
+      "updatedAt": 2001,
+      "lastUsedAt": null,
+      "secret": "LEAK",
+      "extra": 1
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "ok": true,
+   "items": [
+    {
+     "id": "e1",
+     "name": "Entry 1",
+     "username": "user1",
+     "description": "desc 1",
+     "createdAt": 1001,
+     "updatedAt": 2001,
+     "lastUsedAt": null
+    }
+   ]
+  },
+  "error": null
+ },
+ {
+  "name": "list locked",
+  "verb": "listEntries",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "$throw": "vault_locked"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "ok": false,
+   "error": "vault_locked",
+   "items": []
+  },
+  "error": null
+ },
+ {
+  "name": "list locked text",
+  "verb": "listEntries",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "$throw": "credential store is vault_locked right now"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "ok": false,
+   "error": "vault_locked",
+   "items": []
+  },
+  "error": null
+ },
+ {
+  "name": "list not setup",
+  "verb": "listEntries",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "$throw": "vault_not_setup"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "ok": false,
+   "error": "vault_not_setup",
+   "items": []
+  },
+  "error": null
+ },
+ {
+  "name": "list both words",
+  "verb": "listEntries",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "$throw": "vault_locked and vault_not_setup"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "ok": false,
+   "error": "vault_not_setup",
+   "items": []
+  },
+  "error": null
+ },
+ {
+  "name": "list other error",
+  "verb": "listEntries",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "$throw": "disk on fire"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "disk on fire",
+   "code": null
+  }
+ },
+ {
+  "name": "list null",
+  "verb": "listEntries",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    null
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "Validation failed for returns",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "list object",
+  "verb": "listEntries",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {}
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "Validation failed for returns",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "list bad item",
+  "verb": "listEntries",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    [
+     {
+      "id": "x"
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "Validation failed for returns",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "list bad createdAt",
+  "verb": "listEntries",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    [
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": "user1",
+      "description": "desc 1",
+      "createdAt": "1",
+      "updatedAt": 2001,
+      "lastUsedAt": null
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "Validation failed for returns",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "list null optional",
+  "verb": "listEntries",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    [
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": null,
+      "description": null,
+      "createdAt": 1001,
+      "updatedAt": 2001,
+      "lastUsedAt": null
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "ok": true,
+   "items": [
+    {
+     "id": "e1",
+     "name": "Entry 1",
+     "username": null,
+     "description": null,
+     "createdAt": 1001,
+     "updatedAt": 2001,
+     "lastUsedAt": null
+    }
+   ]
+  },
+  "error": null
+ },
+ {
+  "name": "list bad params",
+  "verb": "listEntries",
+  "params": {
+   "resourceId": null
+  },
+  "replies": {
+   "core.invoke": []
+  },
+  "calls": [],
+  "result": null,
+  "error": {
+   "message": "Validation failed for params",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "put create",
+  "verb": "putEntry",
+  "params": {
+   "resourceId": "R1",
+   "entry": {
+    "name": "GitHub",
+    "username": "bot",
+    "secret": "s3cret",
+    "description": "d"
+   }
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "id": "n1",
+     "created": true
+    },
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    [
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": "user1",
+      "description": "desc 1",
+      "createdAt": 1001,
+      "updatedAt": 2001,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e2",
+      "name": "Entry 2",
+      "username": null,
+      "description": null,
+      "createdAt": 1002,
+      "updatedAt": 2002,
+      "lastUsedAt": 5
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_put",
+     "args": {
+      "resourceId": "R1",
+      "entry": {
+       "name": "GitHub",
+       "username": "bot",
+       "secret": "s3cret",
+       "description": "d"
+      }
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [
+      {
+       "id": "e1",
+       "type": "entry",
+       "title": "Entry 1",
+       "subtitle": "user1",
+       "body": "desc 1",
+       "keywords": [
+        "user1",
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound",
+       "updatedAt": 2001
+      },
+      {
+       "id": "e2",
+       "type": "entry",
+       "title": "Entry 2",
+       "keywords": [
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound",
+       "updatedAt": 2002
+      }
+     ],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": {
+   "id": "n1",
+   "created": true
+  },
+  "error": null
+ },
+ {
+  "name": "put update keep secret",
+  "verb": "putEntry",
+  "params": {
+   "resourceId": "R1",
+   "entry": {
+    "id": "e1",
+    "name": "GitHub",
+    "secret": null
+   }
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "id": "e1",
+     "created": false
+    },
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    [
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": "user1",
+      "description": "desc 1",
+      "createdAt": 1001,
+      "updatedAt": 2001,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e2",
+      "name": "Entry 2",
+      "username": null,
+      "description": null,
+      "createdAt": 1002,
+      "updatedAt": 2002,
+      "lastUsedAt": 5
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_put",
+     "args": {
+      "resourceId": "R1",
+      "entry": {
+       "id": "e1",
+       "name": "GitHub",
+       "secret": null
+      }
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [
+      {
+       "id": "e1",
+       "type": "entry",
+       "title": "Entry 1",
+       "subtitle": "user1",
+       "body": "desc 1",
+       "keywords": [
+        "user1",
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound",
+       "updatedAt": 2001
+      },
+      {
+       "id": "e2",
+       "type": "entry",
+       "title": "Entry 2",
+       "keywords": [
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound",
+       "updatedAt": 2002
+      }
+     ],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": {
+   "id": "e1",
+   "created": false
+  },
+  "error": null
+ },
+ {
+  "name": "put strips",
+  "verb": "putEntry",
+  "params": {
+   "resourceId": "R1",
+   "junk": 1,
+   "entry": {
+    "name": "N",
+    "extra": 1
+   }
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "id": "n2",
+     "created": true,
+     "junk": 0
+    },
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    []
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_put",
+     "args": {
+      "resourceId": "R1",
+      "entry": {
+       "name": "N"
+      }
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": {
+   "id": "n2",
+   "created": true
+  },
+  "error": null
+ },
+ {
+  "name": "put vault",
+  "verb": "putEntry",
+  "params": {
+   "resourceId": "R1",
+   "entry": {
+    "name": "N"
+   }
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "id": "n3",
+     "created": true
+    },
+    {
+     "initialized": true,
+     "mode": "vault",
+     "open": false,
+     "vaultState": "locked",
+     "entryCount": null,
+     "name": "Vaulted",
+     "description": ""
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_put",
+     "args": {
+      "resourceId": "R1",
+      "entry": {
+       "name": "N"
+      }
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": {
+   "id": "n3",
+   "created": true
+  },
+  "error": null
+ },
+ {
+  "name": "put error",
+  "verb": "putEntry",
+  "params": {
+   "resourceId": "R1",
+   "entry": {
+    "name": "N"
+   }
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "$throw": "vault_locked"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_put",
+     "args": {
+      "resourceId": "R1",
+      "entry": {
+       "name": "N"
+      }
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "vault_locked",
+   "code": null
+  }
+ },
+ {
+  "name": "put bad result",
+  "verb": "putEntry",
+  "params": {
+   "resourceId": "R1",
+   "entry": {
+    "name": "N"
+   }
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "id": 5,
+     "created": true
+    },
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    []
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_put",
+     "args": {
+      "resourceId": "R1",
+      "entry": {
+       "name": "N"
+      }
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "Validation failed for returns",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "put null result",
+  "verb": "putEntry",
+  "params": {
+   "resourceId": "R1",
+   "entry": {
+    "name": "N"
+   }
+  },
+  "replies": {
+   "core.invoke": [
+    null,
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    []
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_put",
+     "args": {
+      "resourceId": "R1",
+      "entry": {
+       "name": "N"
+      }
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "Validation failed for returns",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "put empty name",
+  "verb": "putEntry",
+  "params": {
+   "resourceId": "R1",
+   "entry": {
+    "name": ""
+   }
+  },
+  "replies": {
+   "core.invoke": []
+  },
+  "calls": [],
+  "result": null,
+  "error": {
+   "message": "Validation failed for params",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "put no entry",
+  "verb": "putEntry",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": []
+  },
+  "calls": [],
+  "result": null,
+  "error": {
+   "message": "Validation failed for params",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "put entry not object",
+  "verb": "putEntry",
+  "params": {
+   "resourceId": "R1",
+   "entry": "x"
+  },
+  "replies": {
+   "core.invoke": []
+  },
+  "calls": [],
+  "result": null,
+  "error": {
+   "message": "Validation failed for params",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "put bad secret",
+  "verb": "putEntry",
+  "params": {
+   "resourceId": "R1",
+   "entry": {
+    "name": "N",
+    "secret": 5
+   }
+  },
+  "replies": {
+   "core.invoke": []
+  },
+  "calls": [],
+  "result": null,
+  "error": {
+   "message": "Validation failed for params",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "put bad id",
+  "verb": "putEntry",
+  "params": {
+   "resourceId": "R1",
+   "entry": {
+    "name": "N",
+    "id": null
+   }
+  },
+  "replies": {
+   "core.invoke": []
+  },
+  "calls": [],
+  "result": null,
+  "error": {
+   "message": "Validation failed for params",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "secret",
+  "verb": "getSecret",
+  "params": {
+   "resourceId": "R1",
+   "entryId": "e1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "secret": "hunter2"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_get_secret",
+     "args": {
+      "resourceId": "R1",
+      "entryId": "e1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "secret": "hunter2"
+  },
+  "error": null
+ },
+ {
+  "name": "secret strips",
+  "verb": "getSecret",
+  "params": {
+   "resourceId": "R1",
+   "entryId": "e1",
+   "x": 1
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "secret": "s",
+     "extra": 1
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_get_secret",
+     "args": {
+      "resourceId": "R1",
+      "entryId": "e1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "secret": "s"
+  },
+  "error": null
+ },
+ {
+  "name": "secret bad result",
+  "verb": "getSecret",
+  "params": {
+   "resourceId": "R1",
+   "entryId": "e1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "secret": null
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_get_secret",
+     "args": {
+      "resourceId": "R1",
+      "entryId": "e1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "Validation failed for returns",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "secret error",
+  "verb": "getSecret",
+  "params": {
+   "resourceId": "R1",
+   "entryId": "e1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "$throw": "entry not found"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_get_secret",
+     "args": {
+      "resourceId": "R1",
+      "entryId": "e1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "entry not found",
+   "code": null
+  }
+ },
+ {
+  "name": "secret bad params",
+  "verb": "getSecret",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": []
+  },
+  "calls": [],
+  "result": null,
+  "error": {
+   "message": "Validation failed for params",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "delete",
+  "verb": "deleteEntry",
+  "params": {
+   "resourceId": "R1",
+   "entryId": "e1"
+  },
+  "replies": {
+   "core.invoke": [
+    null,
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    [
+     {
+      "id": "e2",
+      "name": "Entry 2",
+      "username": "user2",
+      "description": "desc 2",
+      "createdAt": 1002,
+      "updatedAt": 2002,
+      "lastUsedAt": null
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_delete",
+     "args": {
+      "resourceId": "R1",
+      "entryId": "e1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [
+      {
+       "id": "e2",
+       "type": "entry",
+       "title": "Entry 2",
+       "subtitle": "user2",
+       "body": "desc 2",
+       "keywords": [
+        "user2",
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound",
+       "updatedAt": 2002
+      }
+     ],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "delete value",
+  "verb": "deleteEntry",
+  "params": {
+   "resourceId": "R1",
+   "entryId": "e1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "deleted": 1
+    },
+    {
+     "initialized": true,
+     "mode": "vault",
+     "open": false,
+     "vaultState": "locked",
+     "entryCount": null,
+     "name": "Vaulted",
+     "description": ""
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_delete",
+     "args": {
+      "resourceId": "R1",
+      "entryId": "e1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": {
+   "deleted": 1
+  },
+  "error": null
+ },
+ {
+  "name": "delete error",
+  "verb": "deleteEntry",
+  "params": {
+   "resourceId": "R1",
+   "entryId": "e1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "$throw": "gone"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_delete",
+     "args": {
+      "resourceId": "R1",
+      "entryId": "e1"
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "gone",
+   "code": null
+  }
+ },
+ {
+  "name": "delete push fails",
+  "verb": "deleteEntry",
+  "params": {
+   "resourceId": "R1",
+   "entryId": "e1"
+  },
+  "replies": {
+   "core.invoke": [
+    null,
+    {
+     "$throw": "status down"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_delete",
+     "args": {
+      "resourceId": "R1",
+      "entryId": "e1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "log",
+    "params": {
+     "level": "error",
+     "message": "credential: search push failed",
+     "data": {
+      "err": "Error: status down"
+     },
+     "resourceId": "R1"
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "delete bad params",
+  "verb": "deleteEntry",
+  "params": {
+   "entryId": "e1"
+  },
+  "replies": {
+   "core.invoke": []
+  },
+  "calls": [],
+  "result": null,
+  "error": {
+   "message": "Validation failed for params",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "wrap on",
+  "verb": "setVaultWrap",
+  "params": {
+   "resourceId": "R1",
+   "enabled": true
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "vault",
+     "open": false,
+     "vaultState": "locked",
+     "entryCount": null,
+     "name": "Vaulted",
+     "description": ""
+    },
+    {
+     "initialized": true,
+     "mode": "vault",
+     "open": false,
+     "vaultState": "locked",
+     "entryCount": null,
+     "name": "Vaulted",
+     "description": ""
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_set_wrap",
+     "args": {
+      "resourceId": "R1",
+      "enabled": true
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "vault",
+   "open": false,
+   "vaultState": "locked",
+   "entryCount": null,
+   "name": "Vaulted",
+   "description": ""
+  },
+  "error": null
+ },
+ {
+  "name": "wrap off",
+  "verb": "setVaultWrap",
+  "params": {
+   "resourceId": "R1",
+   "enabled": false
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    [
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": "user1",
+      "description": "desc 1",
+      "createdAt": 1001,
+      "updatedAt": 2001,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e2",
+      "name": "Entry 2",
+      "username": null,
+      "description": null,
+      "createdAt": 1002,
+      "updatedAt": 2002,
+      "lastUsedAt": 5
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_set_wrap",
+     "args": {
+      "resourceId": "R1",
+      "enabled": false
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [
+      {
+       "id": "e1",
+       "type": "entry",
+       "title": "Entry 1",
+       "subtitle": "user1",
+       "body": "desc 1",
+       "keywords": [
+        "user1",
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound",
+       "updatedAt": 2001
+      },
+      {
+       "id": "e2",
+       "type": "entry",
+       "title": "Entry 2",
+       "keywords": [
+        "Acme"
+       ],
+       "route": "/tab/resource/R1",
+       "resourceId": "R1",
+       "icon": "KeyRound",
+       "updatedAt": 2002
+      }
+     ],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": {
+   "initialized": true,
+   "mode": "standard",
+   "open": true,
+   "vaultState": "unlocked",
+   "entryCount": 2,
+   "name": "Acme",
+   "description": "Shared logins"
+  },
+  "error": null
+ },
+ {
+  "name": "wrap error",
+  "verb": "setVaultWrap",
+  "params": {
+   "resourceId": "R1",
+   "enabled": true
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "$throw": "vault_locked"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_set_wrap",
+     "args": {
+      "resourceId": "R1",
+      "enabled": true
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "vault_locked",
+   "code": null
+  }
+ },
+ {
+  "name": "wrap bad result",
+  "verb": "setVaultWrap",
+  "params": {
+   "resourceId": "R1",
+   "enabled": true
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "mode": "vault"
+    },
+    {
+     "initialized": true,
+     "mode": "vault",
+     "open": false,
+     "vaultState": "locked",
+     "entryCount": null,
+     "name": "Vaulted",
+     "description": ""
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_set_wrap",
+     "args": {
+      "resourceId": "R1",
+      "enabled": true
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "search.index",
+    "params": {
+     "docs": [],
+     "replace": {
+      "resourceId": "R1",
+      "types": [
+       "entry"
+      ]
+     }
+    }
+   }
+  ],
+  "result": null,
+  "error": {
+   "message": "Validation failed for returns",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "wrap bad params",
+  "verb": "setVaultWrap",
+  "params": {
+   "resourceId": "R1",
+   "enabled": "yes"
+  },
+  "replies": {
+   "core.invoke": []
+  },
+  "calls": [],
+  "result": null,
+  "error": {
+   "message": "Validation failed for params",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ },
+ {
+  "name": "ctx std",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    [
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": "user1",
+      "description": "desc 1",
+      "createdAt": 1001,
+      "updatedAt": 2001,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e2",
+      "name": "Entry 2",
+      "username": null,
+      "description": null,
+      "createdAt": 1002,
+      "updatedAt": 2002,
+      "lastUsedAt": 5
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**Acme** — Shared logins\n\n- **protection:** standard (account key)\n- **state:** open\n- **entries:** 2\n\n- `e1` **Entry 1** (user1) — desc 1\n- `e2` **Entry 2**\n\n_Metadata only. Secrets require `@rightplace/credential.getSecret` (off by default, automation-only) or the store UI._\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx std closed",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": false,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    []
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**Acme** — Shared logins\n\n- **protection:** standard (account key)\n- **state:** closed\n- **entries:** 0\n\n\n_Metadata only. Secrets require `@rightplace/credential.getSecret` (off by default, automation-only) or the store UI._\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx not initialized",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": false,
+     "mode": "standard",
+     "open": false,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": ""
+    },
+    []
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**Acme**\n\n- **protection:** standard (account key)\n- **state:** not initialized yet\n- **entries:** 0\n\n\n_Metadata only. Secrets require `@rightplace/credential.getSecret` (off by default, automation-only) or the store UI._\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx vault locked",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "vault",
+     "open": false,
+     "vaultState": "locked",
+     "entryCount": null,
+     "name": "Vaulted",
+     "description": ""
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**Vaulted**\n\n- **protection:** Access Vault (unlock required)\n- **state:** closed\n\n_Vault is locked — entries unavailable until the user unlocks the Access Vault._\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx vault not setup",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "vault",
+     "open": false,
+     "vaultState": "not_setup",
+     "entryCount": null,
+     "name": "Vaulted",
+     "description": ""
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**Vaulted**\n\n- **protection:** Access Vault (unlock required)\n- **state:** closed\n\n_Vault is locked — entries unavailable until the user unlocks the Access Vault._\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx vault unlocked",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "vault",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": null,
+     "name": "Vaulted",
+     "description": ""
+    },
+    [
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": "user1",
+      "description": "desc 1",
+      "createdAt": 1001,
+      "updatedAt": 2001,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e2",
+      "name": "Entry 2",
+      "username": null,
+      "description": null,
+      "createdAt": 1002,
+      "updatedAt": 2002,
+      "lastUsedAt": 5
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**Vaulted**\n\n- **protection:** Access Vault (unlock required)\n- **state:** open\n- **entries:** 2\n\n- `e1` **Entry 1** (user1) — desc 1\n- `e2` **Entry 2**\n\n_Metadata only. Secrets require `@rightplace/credential.getSecret` (off by default, automation-only) or the store UI._\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx vault state missing",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "mode": "vault",
+     "name": "V"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**V**\n\n- **protection:** Access Vault (unlock required)\n- **state:** not initialized yet\n\n_Vault is locked — entries unavailable until the user unlocks the Access Vault._\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx 50 entries",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    [
+     {
+      "id": "e0",
+      "name": "Entry 0",
+      "username": "user0",
+      "description": "desc 0",
+      "createdAt": 1000,
+      "updatedAt": 2000,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": "user1",
+      "description": "desc 1",
+      "createdAt": 1001,
+      "updatedAt": 2001,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e2",
+      "name": "Entry 2",
+      "username": "user2",
+      "description": "desc 2",
+      "createdAt": 1002,
+      "updatedAt": 2002,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e3",
+      "name": "Entry 3",
+      "username": "user3",
+      "description": "desc 3",
+      "createdAt": 1003,
+      "updatedAt": 2003,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e4",
+      "name": "Entry 4",
+      "username": "user4",
+      "description": "desc 4",
+      "createdAt": 1004,
+      "updatedAt": 2004,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e5",
+      "name": "Entry 5",
+      "username": "user5",
+      "description": "desc 5",
+      "createdAt": 1005,
+      "updatedAt": 2005,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e6",
+      "name": "Entry 6",
+      "username": "user6",
+      "description": "desc 6",
+      "createdAt": 1006,
+      "updatedAt": 2006,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e7",
+      "name": "Entry 7",
+      "username": "user7",
+      "description": "desc 7",
+      "createdAt": 1007,
+      "updatedAt": 2007,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e8",
+      "name": "Entry 8",
+      "username": "user8",
+      "description": "desc 8",
+      "createdAt": 1008,
+      "updatedAt": 2008,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e9",
+      "name": "Entry 9",
+      "username": "user9",
+      "description": "desc 9",
+      "createdAt": 1009,
+      "updatedAt": 2009,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e10",
+      "name": "Entry 10",
+      "username": "user10",
+      "description": "desc 10",
+      "createdAt": 1010,
+      "updatedAt": 2010,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e11",
+      "name": "Entry 11",
+      "username": "user11",
+      "description": "desc 11",
+      "createdAt": 1011,
+      "updatedAt": 2011,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e12",
+      "name": "Entry 12",
+      "username": "user12",
+      "description": "desc 12",
+      "createdAt": 1012,
+      "updatedAt": 2012,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e13",
+      "name": "Entry 13",
+      "username": "user13",
+      "description": "desc 13",
+      "createdAt": 1013,
+      "updatedAt": 2013,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e14",
+      "name": "Entry 14",
+      "username": "user14",
+      "description": "desc 14",
+      "createdAt": 1014,
+      "updatedAt": 2014,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e15",
+      "name": "Entry 15",
+      "username": "user15",
+      "description": "desc 15",
+      "createdAt": 1015,
+      "updatedAt": 2015,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e16",
+      "name": "Entry 16",
+      "username": "user16",
+      "description": "desc 16",
+      "createdAt": 1016,
+      "updatedAt": 2016,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e17",
+      "name": "Entry 17",
+      "username": "user17",
+      "description": "desc 17",
+      "createdAt": 1017,
+      "updatedAt": 2017,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e18",
+      "name": "Entry 18",
+      "username": "user18",
+      "description": "desc 18",
+      "createdAt": 1018,
+      "updatedAt": 2018,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e19",
+      "name": "Entry 19",
+      "username": "user19",
+      "description": "desc 19",
+      "createdAt": 1019,
+      "updatedAt": 2019,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e20",
+      "name": "Entry 20",
+      "username": "user20",
+      "description": "desc 20",
+      "createdAt": 1020,
+      "updatedAt": 2020,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e21",
+      "name": "Entry 21",
+      "username": "user21",
+      "description": "desc 21",
+      "createdAt": 1021,
+      "updatedAt": 2021,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e22",
+      "name": "Entry 22",
+      "username": "user22",
+      "description": "desc 22",
+      "createdAt": 1022,
+      "updatedAt": 2022,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e23",
+      "name": "Entry 23",
+      "username": "user23",
+      "description": "desc 23",
+      "createdAt": 1023,
+      "updatedAt": 2023,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e24",
+      "name": "Entry 24",
+      "username": "user24",
+      "description": "desc 24",
+      "createdAt": 1024,
+      "updatedAt": 2024,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e25",
+      "name": "Entry 25",
+      "username": "user25",
+      "description": "desc 25",
+      "createdAt": 1025,
+      "updatedAt": 2025,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e26",
+      "name": "Entry 26",
+      "username": "user26",
+      "description": "desc 26",
+      "createdAt": 1026,
+      "updatedAt": 2026,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e27",
+      "name": "Entry 27",
+      "username": "user27",
+      "description": "desc 27",
+      "createdAt": 1027,
+      "updatedAt": 2027,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e28",
+      "name": "Entry 28",
+      "username": "user28",
+      "description": "desc 28",
+      "createdAt": 1028,
+      "updatedAt": 2028,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e29",
+      "name": "Entry 29",
+      "username": "user29",
+      "description": "desc 29",
+      "createdAt": 1029,
+      "updatedAt": 2029,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e30",
+      "name": "Entry 30",
+      "username": "user30",
+      "description": "desc 30",
+      "createdAt": 1030,
+      "updatedAt": 2030,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e31",
+      "name": "Entry 31",
+      "username": "user31",
+      "description": "desc 31",
+      "createdAt": 1031,
+      "updatedAt": 2031,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e32",
+      "name": "Entry 32",
+      "username": "user32",
+      "description": "desc 32",
+      "createdAt": 1032,
+      "updatedAt": 2032,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e33",
+      "name": "Entry 33",
+      "username": "user33",
+      "description": "desc 33",
+      "createdAt": 1033,
+      "updatedAt": 2033,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e34",
+      "name": "Entry 34",
+      "username": "user34",
+      "description": "desc 34",
+      "createdAt": 1034,
+      "updatedAt": 2034,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e35",
+      "name": "Entry 35",
+      "username": "user35",
+      "description": "desc 35",
+      "createdAt": 1035,
+      "updatedAt": 2035,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e36",
+      "name": "Entry 36",
+      "username": "user36",
+      "description": "desc 36",
+      "createdAt": 1036,
+      "updatedAt": 2036,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e37",
+      "name": "Entry 37",
+      "username": "user37",
+      "description": "desc 37",
+      "createdAt": 1037,
+      "updatedAt": 2037,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e38",
+      "name": "Entry 38",
+      "username": "user38",
+      "description": "desc 38",
+      "createdAt": 1038,
+      "updatedAt": 2038,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e39",
+      "name": "Entry 39",
+      "username": "user39",
+      "description": "desc 39",
+      "createdAt": 1039,
+      "updatedAt": 2039,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e40",
+      "name": "Entry 40",
+      "username": "user40",
+      "description": "desc 40",
+      "createdAt": 1040,
+      "updatedAt": 2040,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e41",
+      "name": "Entry 41",
+      "username": "user41",
+      "description": "desc 41",
+      "createdAt": 1041,
+      "updatedAt": 2041,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e42",
+      "name": "Entry 42",
+      "username": "user42",
+      "description": "desc 42",
+      "createdAt": 1042,
+      "updatedAt": 2042,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e43",
+      "name": "Entry 43",
+      "username": "user43",
+      "description": "desc 43",
+      "createdAt": 1043,
+      "updatedAt": 2043,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e44",
+      "name": "Entry 44",
+      "username": "user44",
+      "description": "desc 44",
+      "createdAt": 1044,
+      "updatedAt": 2044,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e45",
+      "name": "Entry 45",
+      "username": "user45",
+      "description": "desc 45",
+      "createdAt": 1045,
+      "updatedAt": 2045,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e46",
+      "name": "Entry 46",
+      "username": "user46",
+      "description": "desc 46",
+      "createdAt": 1046,
+      "updatedAt": 2046,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e47",
+      "name": "Entry 47",
+      "username": "user47",
+      "description": "desc 47",
+      "createdAt": 1047,
+      "updatedAt": 2047,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e48",
+      "name": "Entry 48",
+      "username": "user48",
+      "description": "desc 48",
+      "createdAt": 1048,
+      "updatedAt": 2048,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e49",
+      "name": "Entry 49",
+      "username": "user49",
+      "description": "desc 49",
+      "createdAt": 1049,
+      "updatedAt": 2049,
+      "lastUsedAt": null
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**Acme** — Shared logins\n\n- **protection:** standard (account key)\n- **state:** open\n- **entries:** 50\n\n- `e0` **Entry 0** (user0) — desc 0\n- `e1` **Entry 1** (user1) — desc 1\n- `e2` **Entry 2** (user2) — desc 2\n- `e3` **Entry 3** (user3) — desc 3\n- `e4` **Entry 4** (user4) — desc 4\n- `e5` **Entry 5** (user5) — desc 5\n- `e6` **Entry 6** (user6) — desc 6\n- `e7` **Entry 7** (user7) — desc 7\n- `e8` **Entry 8** (user8) — desc 8\n- `e9` **Entry 9** (user9) — desc 9\n- `e10` **Entry 10** (user10) — desc 10\n- `e11` **Entry 11** (user11) — desc 11\n- `e12` **Entry 12** (user12) — desc 12\n- `e13` **Entry 13** (user13) — desc 13\n- `e14` **Entry 14** (user14) — desc 14\n- `e15` **Entry 15** (user15) — desc 15\n- `e16` **Entry 16** (user16) — desc 16\n- `e17` **Entry 17** (user17) — desc 17\n- `e18` **Entry 18** (user18) — desc 18\n- `e19` **Entry 19** (user19) — desc 19\n- `e20` **Entry 20** (user20) — desc 20\n- `e21` **Entry 21** (user21) — desc 21\n- `e22` **Entry 22** (user22) — desc 22\n- `e23` **Entry 23** (user23) — desc 23\n- `e24` **Entry 24** (user24) — desc 24\n- `e25` **Entry 25** (user25) — desc 25\n- `e26` **Entry 26** (user26) — desc 26\n- `e27` **Entry 27** (user27) — desc 27\n- `e28` **Entry 28** (user28) — desc 28\n- `e29` **Entry 29** (user29) — desc 29\n- `e30` **Entry 30** (user30) — desc 30\n- `e31` **Entry 31** (user31) — desc 31\n- `e32` **Entry 32** (user32) — desc 32\n- `e33` **Entry 33** (user33) — desc 33\n- `e34` **Entry 34** (user34) — desc 34\n- `e35` **Entry 35** (user35) — desc 35\n- `e36` **Entry 36** (user36) — desc 36\n- `e37` **Entry 37** (user37) — desc 37\n- `e38` **Entry 38** (user38) — desc 38\n- `e39` **Entry 39** (user39) — desc 39\n- `e40` **Entry 40** (user40) — desc 40\n- `e41` **Entry 41** (user41) — desc 41\n- `e42` **Entry 42** (user42) — desc 42\n- `e43` **Entry 43** (user43) — desc 43\n- `e44` **Entry 44** (user44) — desc 44\n- `e45` **Entry 45** (user45) — desc 45\n- `e46` **Entry 46** (user46) — desc 46\n- `e47` **Entry 47** (user47) — desc 47\n- `e48` **Entry 48** (user48) — desc 48\n- `e49` **Entry 49** (user49) — desc 49\n\n_Metadata only. Secrets require `@rightplace/credential.getSecret` (off by default, automation-only) or the store UI._\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx 52 entries",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    [
+     {
+      "id": "e0",
+      "name": "Entry 0",
+      "username": "user0",
+      "description": "desc 0",
+      "createdAt": 1000,
+      "updatedAt": 2000,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e1",
+      "name": "Entry 1",
+      "username": "user1",
+      "description": "desc 1",
+      "createdAt": 1001,
+      "updatedAt": 2001,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e2",
+      "name": "Entry 2",
+      "username": "user2",
+      "description": "desc 2",
+      "createdAt": 1002,
+      "updatedAt": 2002,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e3",
+      "name": "Entry 3",
+      "username": "user3",
+      "description": "desc 3",
+      "createdAt": 1003,
+      "updatedAt": 2003,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e4",
+      "name": "Entry 4",
+      "username": "user4",
+      "description": "desc 4",
+      "createdAt": 1004,
+      "updatedAt": 2004,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e5",
+      "name": "Entry 5",
+      "username": "user5",
+      "description": "desc 5",
+      "createdAt": 1005,
+      "updatedAt": 2005,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e6",
+      "name": "Entry 6",
+      "username": "user6",
+      "description": "desc 6",
+      "createdAt": 1006,
+      "updatedAt": 2006,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e7",
+      "name": "Entry 7",
+      "username": "user7",
+      "description": "desc 7",
+      "createdAt": 1007,
+      "updatedAt": 2007,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e8",
+      "name": "Entry 8",
+      "username": "user8",
+      "description": "desc 8",
+      "createdAt": 1008,
+      "updatedAt": 2008,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e9",
+      "name": "Entry 9",
+      "username": "user9",
+      "description": "desc 9",
+      "createdAt": 1009,
+      "updatedAt": 2009,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e10",
+      "name": "Entry 10",
+      "username": "user10",
+      "description": "desc 10",
+      "createdAt": 1010,
+      "updatedAt": 2010,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e11",
+      "name": "Entry 11",
+      "username": "user11",
+      "description": "desc 11",
+      "createdAt": 1011,
+      "updatedAt": 2011,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e12",
+      "name": "Entry 12",
+      "username": "user12",
+      "description": "desc 12",
+      "createdAt": 1012,
+      "updatedAt": 2012,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e13",
+      "name": "Entry 13",
+      "username": "user13",
+      "description": "desc 13",
+      "createdAt": 1013,
+      "updatedAt": 2013,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e14",
+      "name": "Entry 14",
+      "username": "user14",
+      "description": "desc 14",
+      "createdAt": 1014,
+      "updatedAt": 2014,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e15",
+      "name": "Entry 15",
+      "username": "user15",
+      "description": "desc 15",
+      "createdAt": 1015,
+      "updatedAt": 2015,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e16",
+      "name": "Entry 16",
+      "username": "user16",
+      "description": "desc 16",
+      "createdAt": 1016,
+      "updatedAt": 2016,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e17",
+      "name": "Entry 17",
+      "username": "user17",
+      "description": "desc 17",
+      "createdAt": 1017,
+      "updatedAt": 2017,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e18",
+      "name": "Entry 18",
+      "username": "user18",
+      "description": "desc 18",
+      "createdAt": 1018,
+      "updatedAt": 2018,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e19",
+      "name": "Entry 19",
+      "username": "user19",
+      "description": "desc 19",
+      "createdAt": 1019,
+      "updatedAt": 2019,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e20",
+      "name": "Entry 20",
+      "username": "user20",
+      "description": "desc 20",
+      "createdAt": 1020,
+      "updatedAt": 2020,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e21",
+      "name": "Entry 21",
+      "username": "user21",
+      "description": "desc 21",
+      "createdAt": 1021,
+      "updatedAt": 2021,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e22",
+      "name": "Entry 22",
+      "username": "user22",
+      "description": "desc 22",
+      "createdAt": 1022,
+      "updatedAt": 2022,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e23",
+      "name": "Entry 23",
+      "username": "user23",
+      "description": "desc 23",
+      "createdAt": 1023,
+      "updatedAt": 2023,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e24",
+      "name": "Entry 24",
+      "username": "user24",
+      "description": "desc 24",
+      "createdAt": 1024,
+      "updatedAt": 2024,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e25",
+      "name": "Entry 25",
+      "username": "user25",
+      "description": "desc 25",
+      "createdAt": 1025,
+      "updatedAt": 2025,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e26",
+      "name": "Entry 26",
+      "username": "user26",
+      "description": "desc 26",
+      "createdAt": 1026,
+      "updatedAt": 2026,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e27",
+      "name": "Entry 27",
+      "username": "user27",
+      "description": "desc 27",
+      "createdAt": 1027,
+      "updatedAt": 2027,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e28",
+      "name": "Entry 28",
+      "username": "user28",
+      "description": "desc 28",
+      "createdAt": 1028,
+      "updatedAt": 2028,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e29",
+      "name": "Entry 29",
+      "username": "user29",
+      "description": "desc 29",
+      "createdAt": 1029,
+      "updatedAt": 2029,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e30",
+      "name": "Entry 30",
+      "username": "user30",
+      "description": "desc 30",
+      "createdAt": 1030,
+      "updatedAt": 2030,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e31",
+      "name": "Entry 31",
+      "username": "user31",
+      "description": "desc 31",
+      "createdAt": 1031,
+      "updatedAt": 2031,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e32",
+      "name": "Entry 32",
+      "username": "user32",
+      "description": "desc 32",
+      "createdAt": 1032,
+      "updatedAt": 2032,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e33",
+      "name": "Entry 33",
+      "username": "user33",
+      "description": "desc 33",
+      "createdAt": 1033,
+      "updatedAt": 2033,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e34",
+      "name": "Entry 34",
+      "username": "user34",
+      "description": "desc 34",
+      "createdAt": 1034,
+      "updatedAt": 2034,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e35",
+      "name": "Entry 35",
+      "username": "user35",
+      "description": "desc 35",
+      "createdAt": 1035,
+      "updatedAt": 2035,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e36",
+      "name": "Entry 36",
+      "username": "user36",
+      "description": "desc 36",
+      "createdAt": 1036,
+      "updatedAt": 2036,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e37",
+      "name": "Entry 37",
+      "username": "user37",
+      "description": "desc 37",
+      "createdAt": 1037,
+      "updatedAt": 2037,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e38",
+      "name": "Entry 38",
+      "username": "user38",
+      "description": "desc 38",
+      "createdAt": 1038,
+      "updatedAt": 2038,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e39",
+      "name": "Entry 39",
+      "username": "user39",
+      "description": "desc 39",
+      "createdAt": 1039,
+      "updatedAt": 2039,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e40",
+      "name": "Entry 40",
+      "username": "user40",
+      "description": "desc 40",
+      "createdAt": 1040,
+      "updatedAt": 2040,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e41",
+      "name": "Entry 41",
+      "username": "user41",
+      "description": "desc 41",
+      "createdAt": 1041,
+      "updatedAt": 2041,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e42",
+      "name": "Entry 42",
+      "username": "user42",
+      "description": "desc 42",
+      "createdAt": 1042,
+      "updatedAt": 2042,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e43",
+      "name": "Entry 43",
+      "username": "user43",
+      "description": "desc 43",
+      "createdAt": 1043,
+      "updatedAt": 2043,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e44",
+      "name": "Entry 44",
+      "username": "user44",
+      "description": "desc 44",
+      "createdAt": 1044,
+      "updatedAt": 2044,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e45",
+      "name": "Entry 45",
+      "username": "user45",
+      "description": "desc 45",
+      "createdAt": 1045,
+      "updatedAt": 2045,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e46",
+      "name": "Entry 46",
+      "username": "user46",
+      "description": "desc 46",
+      "createdAt": 1046,
+      "updatedAt": 2046,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e47",
+      "name": "Entry 47",
+      "username": "user47",
+      "description": "desc 47",
+      "createdAt": 1047,
+      "updatedAt": 2047,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e48",
+      "name": "Entry 48",
+      "username": "user48",
+      "description": "desc 48",
+      "createdAt": 1048,
+      "updatedAt": 2048,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e49",
+      "name": "Entry 49",
+      "username": "user49",
+      "description": "desc 49",
+      "createdAt": 1049,
+      "updatedAt": 2049,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e50",
+      "name": "Entry 50",
+      "username": "user50",
+      "description": "desc 50",
+      "createdAt": 1050,
+      "updatedAt": 2050,
+      "lastUsedAt": null
+     },
+     {
+      "id": "e51",
+      "name": "Entry 51",
+      "username": "user51",
+      "description": "desc 51",
+      "createdAt": 1051,
+      "updatedAt": 2051,
+      "lastUsedAt": null
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**Acme** — Shared logins\n\n- **protection:** standard (account key)\n- **state:** open\n- **entries:** 52\n\n- `e0` **Entry 0** (user0) — desc 0\n- `e1` **Entry 1** (user1) — desc 1\n- `e2` **Entry 2** (user2) — desc 2\n- `e3` **Entry 3** (user3) — desc 3\n- `e4` **Entry 4** (user4) — desc 4\n- `e5` **Entry 5** (user5) — desc 5\n- `e6` **Entry 6** (user6) — desc 6\n- `e7` **Entry 7** (user7) — desc 7\n- `e8` **Entry 8** (user8) — desc 8\n- `e9` **Entry 9** (user9) — desc 9\n- `e10` **Entry 10** (user10) — desc 10\n- `e11` **Entry 11** (user11) — desc 11\n- `e12` **Entry 12** (user12) — desc 12\n- `e13` **Entry 13** (user13) — desc 13\n- `e14` **Entry 14** (user14) — desc 14\n- `e15` **Entry 15** (user15) — desc 15\n- `e16` **Entry 16** (user16) — desc 16\n- `e17` **Entry 17** (user17) — desc 17\n- `e18` **Entry 18** (user18) — desc 18\n- `e19` **Entry 19** (user19) — desc 19\n- `e20` **Entry 20** (user20) — desc 20\n- `e21` **Entry 21** (user21) — desc 21\n- `e22` **Entry 22** (user22) — desc 22\n- `e23` **Entry 23** (user23) — desc 23\n- `e24` **Entry 24** (user24) — desc 24\n- `e25` **Entry 25** (user25) — desc 25\n- `e26` **Entry 26** (user26) — desc 26\n- `e27` **Entry 27** (user27) — desc 27\n- `e28` **Entry 28** (user28) — desc 28\n- `e29` **Entry 29** (user29) — desc 29\n- `e30` **Entry 30** (user30) — desc 30\n- `e31` **Entry 31** (user31) — desc 31\n- `e32` **Entry 32** (user32) — desc 32\n- `e33` **Entry 33** (user33) — desc 33\n- `e34` **Entry 34** (user34) — desc 34\n- `e35` **Entry 35** (user35) — desc 35\n- `e36` **Entry 36** (user36) — desc 36\n- `e37` **Entry 37** (user37) — desc 37\n- `e38` **Entry 38** (user38) — desc 38\n- `e39` **Entry 39** (user39) — desc 39\n- `e40` **Entry 40** (user40) — desc 40\n- `e41` **Entry 41** (user41) — desc 41\n- `e42` **Entry 42** (user42) — desc 42\n- `e43` **Entry 43** (user43) — desc 43\n- `e44` **Entry 44** (user44) — desc 44\n- `e45` **Entry 45** (user45) — desc 45\n- `e46` **Entry 46** (user46) — desc 46\n- `e47` **Entry 47** (user47) — desc 47\n- `e48` **Entry 48** (user48) — desc 48\n- `e49` **Entry 49** (user49) — desc 49\n- …and 2 more\n\n_Metadata only. Secrets require `@rightplace/credential.getSecret` (off by default, automation-only) or the store UI._\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx status error",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "$throw": "store unavailable"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n_Store unavailable: store unavailable_\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx list error",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {
+     "$throw": "list failed"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**Acme** — Shared logins\n\n- **protection:** standard (account key)\n- **state:** open\n_Store unavailable: list failed_\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx status null",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    null
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n_Store unavailable: Cannot read properties of null (reading 'name')_\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx status empty",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {},
+    []
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**undefined**\n\n- **protection:** standard (account key)\n- **state:** not initialized yet\n- **entries:** 0\n\n\n_Metadata only. Secrets require `@rightplace/credential.getSecret` (off by default, automation-only) or the store UI._\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx status odd",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "name": 5,
+     "description": [
+      "a",
+      "b"
+     ],
+     "open": 1,
+     "mode": "x"
+    },
+    [
+     {
+      "id": 7,
+      "name": null,
+      "username": 0,
+      "description": "z"
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**5** — a,b\n\n- **protection:** standard (account key)\n- **state:** open\n- **entries:** 1\n\n- `7` **null** — z\n\n_Metadata only. Secrets require `@rightplace/credential.getSecret` (off by default, automation-only) or the store UI._\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx list null",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    null
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**Acme** — Shared logins\n\n- **protection:** standard (account key)\n- **state:** open\n_Store unavailable: Cannot read properties of null (reading 'length')_\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx list object",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    {}
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**Acme** — Shared logins\n\n- **protection:** standard (account key)\n- **state:** open\n- **entries:** undefined\n\n_Store unavailable: items.slice is not a function or its return value is not iterable_\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx entry null",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    [
+     null
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**Acme** — Shared logins\n\n- **protection:** standard (account key)\n- **state:** open\n- **entries:** 1\n\n_Store unavailable: Cannot read properties of null (reading 'id')_\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx entries sparse",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    [
+     {
+      "id": "a"
+     },
+     {
+      "id": "b",
+      "name": "B",
+      "username": "u"
+     },
+     {
+      "id": "c",
+      "name": "C",
+      "description": "d"
+     }
+    ]
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**Acme** — Shared logins\n\n- **protection:** standard (account key)\n- **state:** open\n- **entries:** 3\n\n- `a` **undefined**\n- `b` **B** (u)\n- `c` **C** — d\n\n_Metadata only. Secrets require `@rightplace/credential.getSecret` (off by default, automation-only) or the store UI._\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx extras",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1",
+   "projectId": "P",
+   "folderPath": "/f",
+   "junk": 1
+  },
+  "replies": {
+   "core.invoke": [
+    {
+     "initialized": true,
+     "mode": "standard",
+     "open": true,
+     "vaultState": "unlocked",
+     "entryCount": 2,
+     "name": "Acme",
+     "description": "Shared logins"
+    },
+    []
+   ]
+  },
+  "calls": [
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_status",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   },
+   {
+    "name": "core.invoke",
+    "params": {
+     "cmd": "credential_store_list",
+     "args": {
+      "resourceId": "R1"
+     }
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Credential store\n\n**Acme** — Shared logins\n\n- **protection:** standard (account key)\n- **state:** open\n- **entries:** 0\n\n\n_Metadata only. Secrets require `@rightplace/credential.getSecret` (off by default, automation-only) or the store UI._\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx bad params",
+  "verb": "getResourceContext",
+  "params": {},
+  "replies": {
+   "core.invoke": []
+  },
+  "calls": [],
+  "result": null,
+  "error": {
+   "message": "Validation failed for params",
+   "code": "METHOD_VALIDATION_FAILED"
+  }
+ }
+]
