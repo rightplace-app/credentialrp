@@ -11,7 +11,7 @@ description = "Rust methods of @rightplace/credential (profile portable-wasm-v1,
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-rp-applet-guest = { path = "../../../../../rightplace-project/apps/rightplace-core/src-tauri/crates/rp-applet-guest" }
+rp-applet-guest = { version = "0.1" }
 serde_json = { version = "1", features = ["preserve_order"] }
 
 [profile.release]
