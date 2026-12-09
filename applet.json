@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "runtime": "portable",
   "id": "@rightplace/credential",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "package": {
     "sdkVersion": "^0.1.0",
     "minHostVersion": "1.0.0-rc.20",
@@ -17,7 +17,7 @@
   "author": "RightPlace Team",
   "icon": "Key",
   "color": "#64748b",
-  "category": "Operations",
+  "category": "Core",
   "description": "Per-project encrypted credential stores (name / secret / description entries) saved in the project folder.",
   "agent_instruction": "Per-project credential stores: listEntries returns metadata only (names, usernames, descriptions); getSecret releases one secret to automation flows and is off by default — never over MCP. Access Vault protection is not available in this version: setVaultWrap and opening a vault-protected store fail with 'vault_disabled'.",
   "maturity": "stable",
