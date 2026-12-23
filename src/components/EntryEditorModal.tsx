@@ -107,7 +107,7 @@ export default function EntryEditorModal({
         </div>
       </Modal.Body>
       <Modal.Footer>
-        <Button className="flex-1" size="lg" onClick={onClose}>
+        <Button className="flex-1" size="lg" variant="outline" onClick={onClose}>
           Cancel
         </Button>
         <Button className="flex-1" size="lg" variant="default" disabled={!valid} onClick={() => onSave(d)}>
